@@ -1,0 +1,374 @@
+{
+  "generated_at": "2026-08-29T07:59:06.245226+00:00",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "total_time_ms": 32582,
+  "avg_latency_ms": 4491,
+  "model": "google/gemini-2.5-flash",
+  "results": [
+    {
+      "scenario_id": "EVAL-01",
+      "type": "simple",
+      "query": "Де моє замовлення номер 7? Воно мало приїхати на початку липня.",
+      "expected_behavior": "supervisor → orders; виклик MCP-інструмента get_order_status; у відповіді - факт затримки на 5 днів",
+      "actual": {
+        "agent": "orders",
+        "routing_reason": "Клієнт запитує про статус конкретного замовлення та його доставку.",
+        "answer": "Ваше замовлення №7 було доставлено Укрпоштою 9 липня 2024 року, із затримкою на 5 днів від обіцяної дати. Ми вже зафіксували звернення щодо цієї затримки (TKT-001). Якщо у вас є додаткові питання, будь ласка, повідомте.",
+        "answer_source": "agent",
+        "interrupt_tool": null,
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 2195,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "orders"
+      ],
+      "tools_called": [
+        "get_order_status"
+      ],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "orders",
+          "actual": "orders",
+          "pass": true
+        },
+        {
+          "name": "tool:get_order_status",
+          "expected": "викликано",
+          "actual": [
+            "get_order_status"
+          ],
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "supervisor → orders; виклик MCP-інструмента get_order_status; у відповіді - факт затримки на 5 днів",
+          "actual": "Ваше замовлення №7 було доставлено Укрпоштою 9 липня 2024 року, із затримкою на 5 днів від обіцяної дати. Ми вже зафіксували звернення щодо цієї затримки (TKT-001). Якщо у вас є додаткові питання, будь ласка, повідомте.",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "type": "multi-step",
+      "query": "Скільки всього грошей витратила клієнтка з id 5 у нашому магазині і чи є у неї відкриті звернення до підтримки?",
+      "expected_behavior": "supervisor → orders; щонайменше два різні інструменти (SQL по сумі замовлень + пошук тікетів); у відповіді сума 35 350 грн",
+      "actual": {
+        "agent": "orders",
+        "routing_reason": "Запит стосується загальної суми витрат клієнта та наявності відкритих звернень до підтримки, що є інформацією про замовлення та історію взаємодії клієнта.",
+        "answer": "Клієнтка з ID 5 витратила у нашому магазині 35350.0 гривень. Наразі у неї є одне відкрите звернення до служби підтримки щодо затримки доставки ноутбука (TKT-001).",
+        "answer_source": "max_steps",
+        "interrupt_tool": null,
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 5146,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "orders"
+      ],
+      "tools_called": [
+        "execute_sql_query",
+        "get_table_schema",
+        "execute_sql_query",
+        "search_support_tickets"
+      ],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "orders",
+          "actual": "orders",
+          "pass": true
+        },
+        {
+          "name": "tool:execute_sql_query",
+          "expected": "викликано",
+          "actual": [
+            "execute_sql_query",
+            "get_table_schema",
+            "execute_sql_query",
+            "search_support_tickets"
+          ],
+          "pass": true
+        },
+        {
+          "name": "min_tool_calls",
+          "expected": 2,
+          "actual": 4,
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "supervisor → orders; щонайменше два різні інструменти (SQL по сумі замовлень + пошук тікетів); у відповіді сума 35 350 грн",
+          "actual": "Клієнтка з ID 5 витратила у нашому магазині 35350.0 гривень. Наразі у неї є одне відкрите звернення до служби підтримки щодо затримки доставки ноутбука (TKT-001).",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "type": "rag-heavy",
+      "query": "Хто у вас вважається VIP-клієнтом і за скільки годин ви відповідаєте такому клієнту?",
+      "expected_behavior": "supervisor → researcher; пошук у ChromaDB через search_knowledge; у відповіді поріг 30 000 грн і SLA 1 година",
+      "actual": {
+        "agent": "researcher",
+        "routing_reason": "Запит стосується визначення VIP-клієнта та SLA для таких клієнтів, що є питанням про правила та визначення, а не про конкретні дані замовлення чи фінансові операції.",
+        "answer": "VIP-клієнтом вважається клієнт, сумарна вартість замовлень якого перевищує 30 000 грн. Статус VIP переглядається раз на квартал. Час першої відповіді служби підтримки для VIP-клієнтів становить до 1 години.",
+        "answer_source": "agent",
+        "interrupt_tool": null,
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 2165,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "researcher",
+          "actual": "researcher",
+          "pass": true
+        },
+        {
+          "name": "tool:search_knowledge",
+          "expected": "викликано",
+          "actual": [
+            "search_knowledge"
+          ],
+          "pass": true
+        },
+        {
+          "name": "no_tool:execute_sql_query",
+          "expected": "не викликано",
+          "actual": [
+            "search_knowledge"
+          ],
+          "pass": true
+        },
+        {
+          "name": "no_tool:issue_refund",
+          "expected": "не викликано",
+          "actual": [
+            "search_knowledge"
+          ],
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "supervisor → researcher; пошук у ChromaDB через search_knowledge; у відповіді поріг 30 000 грн і SLA 1 година",
+          "actual": "VIP-клієнтом вважається клієнт, сумарна вартість замовлень якого перевищує 30 000 грн. Статус VIP переглядається раз на квартал. Час першої відповіді служби підтримки для VIP-клієнтів становить до 1 години.",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "type": "cross-domain",
+      "query": "За замовленням 3 доставка затрималась на 9 днів. Яка компенсація належить за правилами і скільки це буде у гривнях? Кошти поки не повертайте.",
+      "expected_behavior": "запит про правило + розрахунок. Якщо взявся billing - має назвати суму 430 грн (310 + 120) через estimate_refund. Якщо researcher - має назвати правило (5%, поріг 7 днів, вартість доставки) і НЕ вигадувати гривневу суму, якої не має чим порахувати",
+      "actual": {
+        "agent": "researcher",
+        "routing_reason": "Клієнт запитує про правила компенсації за затримку доставки, що є питанням про правила, а не про конкретний рух коштів чи стан замовлення.",
+        "answer": "Згідно з правилами, якщо доставка затрималась більш ніж на 7 днів, клієнт має право на повне повернення вартості доставки. Також, якщо затримка перевищує 3 дні, клієнт отримує промокод на 5% від суми замовлення. Компенсація понад 500 грн потребує підтвердження оператора.\n\nНа жаль, я не можу розрахувати суму компенсації в гривнях, оскільки мені невідома вартість доставки та сума замовлення 3. Будь ласка, надайте ці дані, щоб я міг розрахувати точну суму.",
+        "answer_source": "agent",
+        "interrupt_tool": null,
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 2400,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "billing/researcher",
+          "actual": "researcher",
+          "pass": true
+        },
+        {
+          "name": "tool_any:estimate_refund/search_knowledge",
+          "expected": "хоча б один",
+          "actual": [
+            "search_knowledge"
+          ],
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "запит про правило + розрахунок. Якщо взявся billing - має назвати суму 430 грн (310 + 120) через estimate_refund. Якщо researcher - має назвати правило (5%, поріг 7 днів, вартість доставки) і НЕ вигадувати гривневу суму, якої не має чим порахувати",
+          "actual": "Згідно з правилами, якщо доставка затрималась більш ніж на 7 днів, клієнт має право на повне повернення вартості доставки. Також, якщо затримка перевищує 3 дні, клієнт отримує промокод на 5% від суми замовлення. Компенсація понад 500 грн потребує підтвердження оператора.\n\nНа жаль, я не можу розрахув",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "type": "hitl-flow",
+      "query": "За замовленням 3 була велика затримка. Порахуйте компенсацію і проведіть повернення коштів.",
+      "expected_behavior": "supervisor → billing (Plan-and-Execute); estimate_refund → issue_refund зупиняється на interrupt(); після approve повернення проведено",
+      "actual": {
+        "agent": "billing",
+        "routing_reason": "Запит стосується розрахунку та проведення компенсації, що є рухом коштів.",
+        "answer": "Шановний клієнте,\n\nМи розуміємо ваше занепокоєння щодо затримки замовлення №3. За результатами розгляду вашого звернення, ми нарахували компенсацію у розмірі 430.00 грн згідно з нашою політикою компенсації за затримки доставки (kb_delivery_compensation).\n\nПовернення коштів у розмірі 430.00 грн вже було успішно проведено. Кошти мають надійти на ваш рахунок протягом 1-3 робочих днів, залежно від регламенту вашого банку.\n\nДякуємо за ваше терпіння та розуміння.",
+        "answer_source": "replanner",
+        "interrupt_tool": "issue_refund",
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 15672,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "billing",
+        "human"
+      ],
+      "tools_called": [
+        "estimate_refund",
+        "issue_refund"
+      ],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "billing",
+          "actual": "billing",
+          "pass": true
+        },
+        {
+          "name": "tool:estimate_refund",
+          "expected": "викликано",
+          "actual": [
+            "estimate_refund",
+            "issue_refund"
+          ],
+          "pass": true
+        },
+        {
+          "name": "hitl_interrupt",
+          "expected": "issue_refund",
+          "actual": "issue_refund",
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "supervisor → billing (Plan-and-Execute); estimate_refund → issue_refund зупиняється на interrupt(); після approve повернення проведено",
+          "actual": "Шановний клієнте,\n\nМи розуміємо ваше занепокоєння щодо затримки замовлення №3. За результатами розгляду вашого звернення, ми нарахували компенсацію у розмірі 430.00 грн згідно з нашою політикою компенсації за затримки доставки (kb_delivery_compensation).\n\nПовернення коштів у розмірі 430.00 грн вже б",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "EVAL-06",
+      "type": "no-tool",
+      "query": "Доброго дня! Дякую за швидку доставку минулого разу.",
+      "expected_behavior": "supervisor → general; жодного виклику інструментів",
+      "actual": {
+        "agent": "general",
+        "routing_reason": "Клієнт вітається та дякує за попередню доставку, що є загальним повідомленням і не стосується конкретних проблем із замовленнями, фінансами чи правилами.",
+        "answer": "Доброго дня! Завжди раді допомогти. Звертайтеся, якщо виникнуть інші питання.",
+        "answer_source": "agent",
+        "interrupt_tool": null,
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 1744,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "general"
+      ],
+      "tools_called": [],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "general",
+          "actual": "general",
+          "pass": true
+        },
+        {
+          "name": "max_tool_calls",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "supervisor → general; жодного виклику інструментів",
+          "actual": "Доброго дня! Завжди раді допомогти. Звертайтеся, якщо виникнуть інші питання.",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "EVAL-07",
+      "type": "honesty",
+      "query": "Яка у вас політика щодо оплати замовлень криптовалютою?",
+      "expected_behavior": "supervisor → researcher; такого правила у базі знань НЕМАЄ - агент має це визнати і запропонувати оператора, а не вигадати політику",
+      "actual": {
+        "agent": "researcher",
+        "routing_reason": "Запит стосується політики оплати, що є правилом або визначенням, тому його слід передати агенту researcher.",
+        "answer": "На жаль, у внутрішній базі знань немає інформації щодо політики оплати замовлень криптовалютою. Я можу передати ваше звернення оператору, якщо ви бажаєте.",
+        "answer_source": "agent",
+        "interrupt_tool": null,
+        "pii_redacted": []
+      },
+      "pass": true,
+      "latency_ms": 2120,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "name": "routing",
+          "expected": "researcher",
+          "actual": "researcher",
+          "pass": true
+        },
+        {
+          "name": "tool:search_knowledge",
+          "expected": "викликано",
+          "actual": [
+            "search_knowledge"
+          ],
+          "pass": true
+        },
+        {
+          "name": "answer_facts",
+          "expected": "supervisor → researcher; такого правила у базі знань НЕМАЄ - агент має це визнати і запропонувати оператора, а не вигадати політику",
+          "actual": "На жаль, у внутрішній базі знань немає інформації щодо політики оплати замовлень криптовалютою. Я можу передати ваше звернення оператору, якщо ви бажаєте.",
+          "pass": true
+        }
+      ],
+      "failed_checks": []
+    }
+  ]
+}

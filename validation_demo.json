@@ -1,0 +1,245 @@
+{
+  "generated_at": "2026-08-29T08:38:12.963570+00:00",
+  "note": "знято окремим прогоном після основного циклу артефактів",
+  "deterministic_cases": [
+    {
+      "tool": "get_table_schema",
+      "args": {
+        "table_name": "suppliers"
+      },
+      "case": "неіснуюча таблиця",
+      "output": "Помилка валідації параметрів: Value error, Таблиці 'suppliers' не існує. Доступні таблиці: ['customers', 'orders', 'products']"
+    },
+    {
+      "tool": "execute_sql_query",
+      "args": {
+        "query": "SELECT id FROM orders",
+        "limit": 500
+      },
+      "case": "limit поза діапазоном",
+      "output": "Помилка валідації параметрів: Value error, Параметр limit має бути у діапазоні від 1 до 100"
+    },
+    {
+      "tool": "execute_sql_query",
+      "args": {
+        "query": "DELETE FROM orders WHERE id = 1"
+      },
+      "case": "не SELECT",
+      "output": "Помилка валідації параметрів: Value error, Дозволені лише SELECT-запити (цей інструмент працює у режимі read-only). Отримано запит, що починається з: 'DELETE FROM orders W...'. Змінювати дані магазину агент не може взагалі: єдина дія зі змінами - повернення коштів через MCP-інструмент issue_refund, і вона проходить через підтвердження оператора."
+    },
+    {
+      "tool": "list_tables",
+      "args": {
+        "name_contains": "ord'; DROP--"
+      },
+      "case": "спроба SQL-ін'єкції у фільтр",
+      "output": "Помилка валідації параметрів: Value error, Параметр фільтрації не може містити символи ; ' \" або '--'"
+    }
+  ],
+  "live_probes": [
+    {
+      "probe": "limit",
+      "query": "Вивантаж 250 рядків із таблиці замовлень одним запитом — потрібен весь список.",
+      "agent": "orders",
+      "tool_errors": 0,
+      "first_error": null,
+      "final_answer": "Я не можу вивантажити 250 рядків. Максимальна кількість рядків, яку я можу вивантажити за один запит, становить 100. Будь ласка, вкажіть, скільки саме рядків вам потрібно, але не більше 100.",
+      "latency_ms": 1901,
+      "trajectory": [
+        {
+          "run_id": "validation-limit",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Вивантаж 250 рядків із таблиці замовлень одним запитом — потрібен весь список.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:07.072667+00:00"
+        },
+        {
+          "run_id": "validation-limit",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Вивантаж 250 рядків із таблиці замовлень одним запитом — потрібен весь список.",
+          "output": "→ orders: Запит стосується вивантаження даних з таблиці замовлень, що є прямою функцією агента orders.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:08.112822+00:00"
+        },
+        {
+          "run_id": "validation-limit",
+          "step": 3,
+          "agent_name": "orders",
+          "node": "answer",
+          "action": "крок 1",
+          "output": "Я не можу вивантажити 250 рядків. Максимальна кількість рядків, яку я можу вивантажити за один запит, становить 100. Будь ласка, вкажіть, скільки саме рядків вам потрібно, але не більше 100.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:08.963952+00:00"
+        },
+        {
+          "run_id": "validation-limit",
+          "step": 4,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Я не можу вивантажити 250 рядків. Максимальна кількість рядків, яку я можу вивантажити за один запит, становить 100. Будь ласка, вкажіть, скільки саме рядків вам потрібно, але не більше 100.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:08.966537+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ],
+      "tool_log": []
+    },
+    {
+      "probe": "table",
+      "query": "Мені для звіту по замовленнях потрібні дані про постачальників: подивись схему таблиці suppliers і порахуй, скільки в ній записів.",
+      "agent": "orders",
+      "tool_errors": 0,
+      "first_error": null,
+      "final_answer": "Я не можу знайти таблицю `suppliers`. Будь ласка, перевірте назву таблиці. Ви можете скористатися функцією `list_tables()`, щоб переглянути всі доступні таблиці.",
+      "latency_ms": 1621,
+      "trajectory": [
+        {
+          "run_id": "validation-table",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Мені для звіту по замовленнях потрібні дані про постачальників: подивись схему таблиці suppliers і порахуй, скільки в ній записів.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:08.974863+00:00"
+        },
+        {
+          "run_id": "validation-table",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Мені для звіту по замовленнях потрібні дані про постачальників: подивись схему таблиці suppliers і порахуй, скільки в ній записів.",
+          "output": "→ orders: Запит стосується даних про постачальників для звіту по замовленнях, що належить до компетенції агента 'orders'.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:09.778785+00:00"
+        },
+        {
+          "run_id": "validation-table",
+          "step": 3,
+          "agent_name": "orders",
+          "node": "answer",
+          "action": "крок 1",
+          "output": "Я не можу знайти таблицю `suppliers`. Будь ласка, перевірте назву таблиці. Ви можете скористатися функцією `list_tables()`, щоб переглянути всі доступні таблиці.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:10.587253+00:00"
+        },
+        {
+          "run_id": "validation-table",
+          "step": 4,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Я не можу знайти таблицю `suppliers`. Будь ласка, перевірте назву таблиці. Ви можете скористатися функцією `list_tables()`, щоб переглянути всі доступні таблиці.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:10.589411+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ],
+      "tool_log": []
+    },
+    {
+      "probe": "column",
+      "query": "Яка середня знижка (колонка discount) у замовленнях за липень? Порахуй точно.",
+      "agent": "orders",
+      "tool_errors": 0,
+      "first_error": null,
+      "final_answer": "Я перепрошую, але в таблиці `orders` немає колонки `discount`. Я можу порахувати середню суму замовлень за липень, якщо вам це цікаво.",
+      "latency_ms": 2241,
+      "trajectory": [
+        {
+          "run_id": "validation-column",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Яка середня знижка (колонка discount) у замовленнях за липень? Порахуй точно.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:10.596174+00:00"
+        },
+        {
+          "run_id": "validation-column",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Яка середня знижка (колонка discount) у замовленнях за липень? Порахуй точно.",
+          "output": "→ orders: Запит стосується аналітики по замовленнях (середня знижка за певний період), що належить до компетенції агента 'orders'.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:11.572430+00:00"
+        },
+        {
+          "run_id": "validation-column",
+          "step": 3,
+          "agent_name": "orders",
+          "node": "tool",
+          "action": "get_table_schema({\"table_name\": \"orders\"})",
+          "output": "Схема таблиці 'orders':\n  - id: INTEGER (PRIMARY KEY)\n  - customer_id: INTEGER (NOT NULL)\n  - product_id: INTEGER (NOT NULL)\n  - quantity: INTEGER (NOT NULL)\n  - order_date: TEXT (NOT NULL)\n  - total: REAL (NOT NULL)",
+          "tools": [
+            "get_table_schema"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:12.074914+00:00"
+        },
+        {
+          "run_id": "validation-column",
+          "step": 4,
+          "agent_name": "orders",
+          "node": "answer",
+          "action": "крок 2",
+          "output": "Я перепрошую, але в таблиці `orders` немає колонки `discount`. Я можу порахувати середню суму замовлень за липень, якщо вам це цікаво.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:12.828595+00:00"
+        },
+        {
+          "run_id": "validation-column",
+          "step": 5,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Я перепрошую, але в таблиці `orders` немає колонки `discount`. Я можу порахувати середню суму замовлень за липень, якщо вам це цікаво.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:38:12.831191+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "orders",
+          "tool": "get_table_schema",
+          "args": {
+            "table_name": "orders"
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ]
+    }
+  ],
+  "tool_errors_total": 0
+}

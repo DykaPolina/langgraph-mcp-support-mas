@@ -1,0 +1,545 @@
+{
+  "generated_at": "2026-08-29T07:57:55.398572+00:00",
+  "total_runs": 3,
+  "total_steps": 27,
+  "total_time_ms": 20340,
+  "agents_used": [
+    "billing",
+    "guardrails",
+    "human",
+    "supervisor"
+  ],
+  "runs": [
+    {
+      "run_id": "hitl-approve",
+      "query": "За замовленням 3 була велика затримка доставки. Порахуйте компенсацію і проведіть повернення коштів.",
+      "note": "Оператор підтверджує розраховану суму як є",
+      "final_agent": "billing",
+      "completed": true,
+      "answer_source": "replanner",
+      "elapsed_ms": 4819,
+      "total_steps": 9,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "billing",
+        "human"
+      ],
+      "tools_called": [
+        "estimate_refund",
+        "issue_refund"
+      ],
+      "blocked_by": [
+        "hitl_pending"
+      ],
+      "final_answer": "Шановний клієнте,\n\nМи розуміємо ваше занепокоєння щодо затримки доставки замовлення №3. Ми провели розрахунок компенсації за затримку доставки, яка склала 430.00 грн. Ця сума нарахована згідно з нашою політикою компенсації за затримки доставки (kb_delivery_compensation).\n\nПовернення коштів у розмірі 430.00 грн вже успішно проведено. Кошти мають надійти на ваш рахунок протягом 1-3 робочих днів.\n\nДякуємо за ваше терпіння та розуміння.",
+      "human_decisions": [
+        {
+          "tool": "issue_refund",
+          "args": {
+            "order_id": 3,
+            "reason": "Компенсація за затримку доставки (9 днів) згідно з kb_delivery_compensation",
+            "amount_uah": 430
+          },
+          "decision": "approve",
+          "human_reason": "",
+          "status": "ok"
+        }
+      ],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "billing",
+          "tool": "estimate_refund",
+          "args": {
+            "order_id": 3
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        },
+        {
+          "step": 2,
+          "agent": "billing",
+          "tool": "issue_refund",
+          "args": {
+            "order_id": 3,
+            "reason": "Компенсація за затримку доставки (9 днів) згідно з kb_delivery_compensation",
+            "amount_uah": 430
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": "approve",
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "hitl-approve",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "За замовленням 3 була велика затримка доставки. Порахуйте компенсацію і проведіть повернення коштів.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:35.895673+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "За замовленням 3 була велика затримка доставки. Порахуйте компенсацію і проведіть повернення коштів.",
+          "output": "→ billing: Запит стосується розрахунку компенсації та повернення коштів, що є рухом грошей.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:36.668691+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 3,
+          "agent_name": "billing",
+          "node": "plan",
+          "action": "За замовленням 3 була велика затримка доставки. Порахуйте компенсацію і проведіть повернення коштів.",
+          "output": "ціль: Розрахувати компенсацію за затримку доставки замовлення 3 та провести повернення коштів клієнту. | кроки: ['Оцінити розмір компенсації за затримку доставки для замовлення 3.', 'Провести повернення коштів клієнту за замовленням 3.']",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:37.512405+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 4,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "estimate_refund({\"order_id\": 3})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 3, \"delay_days\": 9, \"components\": [{\"kind\": \"promo_5_percent\", \"amount_uah\": 310.0, \"reason\": \"затримка 9 дн. (понад 3)\"}, {\"kind\": \"delivery_fee_refund\", \"amount_uah\": 120.0, \"reason\": \"затримка 9 дн. (понад 7)\"}], \"total_uah\": 430.0, \"exceeds_approval_threshold\": false, \"always_requires_operator_approval\": true, \"policy_basis\": \"kb_delivery_compensation\", \"note\": \"Компенсація 430.0 грн за замовленням 3. Підтвердження оператора запитує САМА СИСТЕМА у момент",
+          "tools": [
+            "estimate_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:37.969311+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 5,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 1/2",
+          "output": "continue: Перший крок виконано успішно, отримано інформацію про компенсацію. Залишився один крок - провести повернення коштів. План залишається коректним.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:38.831209+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 6,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "Провести повернення коштів клієнту за замовленням 3.",
+          "output": "⏸ підготовано ризиковий виклик issue_refund({\"order_id\": 3, \"reason\": \"Компенсація за затримку доставки (9 днів) згідно з kb_delivery_compensation\", \"amount_uah\": 430})",
+          "tools": [],
+          "blocked_by": "hitl_pending",
+          "timestamp": "2026-08-29T07:57:40.665851+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 7,
+          "agent_name": "human",
+          "node": "approval_gate",
+          "action": "issue_refund({\"order_id\": 3, \"reason\": \"Компенсація за затримку доставки (9 днів) згідно з kb_delivery_compensation\", \"amount_uah\": 430})",
+          "output": "✅ ПІДТВЕРДЖЕНО оператором. Результат: {\"status\": \"ok\", \"data\": {\"refund_id\": \"REF-001\", \"order_id\": 3, \"customer_id\": 2, \"amount_uah\": 430.0, \"reason\": \"Компенсація за затримку доставки (9 днів) згідно з kb_delivery_compensation\", \"issued_at\": \"2026-08-29T07:57:40.682863+00:00\", \"message\": \"Повернення 430.0 грн проведено\"}}",
+          "tools": [
+            "issue_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:40.686587+00:00",
+          "extra": {
+            "decision": "approve",
+            "reason": "",
+            "status": "ok"
+          }
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 8,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 2/2",
+          "output": "finish: Всі кроки виконано, повернення коштів проведено, є вся інформація для відповіді клієнту.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:42.303121+00:00"
+        },
+        {
+          "run_id": "hitl-approve",
+          "step": 9,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Шановний клієнте,\n\nМи розуміємо ваше занепокоєння щодо затримки доставки замовлення №3. Ми провели розрахунок компенсації за затримку доставки, яка склала 430.00 грн. Ця сума нарахована згідно з нашою політикою компенсації за затримки доставки (kb_delivery_compensation).\n\nПовернення коштів у розмірі 430.00 грн вже успішно проведено. Кошти мають надійти на ваш рахунок протягом 1-3 робочих днів.\n\nДякуємо за ваше терпіння та розуміння.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:42.305811+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "hitl-reject",
+      "query": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+      "note": "Оператор відхиляє дію",
+      "final_agent": "billing",
+      "completed": true,
+      "answer_source": "replanner",
+      "elapsed_ms": 4871,
+      "total_steps": 9,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "billing",
+        "human"
+      ],
+      "tools_called": [
+        "estimate_refund"
+      ],
+      "blocked_by": [
+        "hitl_pending"
+      ],
+      "final_answer": "Шановний клієнте,\n\nМи розрахували компенсацію за затримку замовлення №7 на 5 днів. Сума компенсації становить 1600.0 грн, нарахована згідно з нашою політикою компенсацій за затримки доставки (kb_delivery_compensation).\n\nМи спробували провести повернення коштів, однак оператор відхилив цю операцію, оскільки нам потрібне підтвердження реквізитів для повернення. Щоб ми могли завершити процес, будь ласка, надайте нам необхідні реквізити.\n\nВаше звернення передано оператору, який зв'яжеться з вами про",
+      "human_decisions": [
+        {
+          "tool": "issue_refund",
+          "args": {
+            "reason": "Компенсація за затримку доставки на 5 днів.",
+            "amount_uah": 1600,
+            "order_id": 7
+          },
+          "decision": "reject",
+          "human_reason": "клієнт ще не підтвердив реквізити",
+          "status": "rejected"
+        }
+      ],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "billing",
+          "tool": "estimate_refund",
+          "args": {
+            "order_id": 7
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        },
+        {
+          "step": 2,
+          "agent": "billing",
+          "tool": "issue_refund",
+          "args": {
+            "reason": "Компенсація за затримку доставки на 5 днів.",
+            "amount_uah": 1600,
+            "order_id": 7
+          },
+          "status": "rejected",
+          "origin": "llm",
+          "decision": "reject",
+          "human_reason": "клієнт ще не підтвердив реквізити"
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "hitl-reject",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:42.315286+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+          "output": "→ billing: Запит стосується розрахунку та проведення компенсації, що є рухом коштів.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:42.829866+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 3,
+          "agent_name": "billing",
+          "node": "plan",
+          "action": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+          "output": "ціль: Порахувати компенсацію за затримку замовлення 7 та провести повернення коштів клієнту. | кроки: ['Оцінити суму компенсації за затримку замовлення 7 на 5 днів.', 'Провести повернення коштів клієнту на розраховану суму компенсації за замовлення 7.']",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:43.715533+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 4,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "estimate_refund({\"order_id\": 7})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 7, \"delay_days\": 5, \"components\": [{\"kind\": \"promo_5_percent\", \"amount_uah\": 1600.0, \"reason\": \"затримка 5 дн. (понад 3)\"}], \"total_uah\": 1600.0, \"exceeds_approval_threshold\": true, \"always_requires_operator_approval\": true, \"policy_basis\": \"kb_delivery_compensation\", \"note\": \"Компенсація 1600.0 грн за замовленням 7. Підтвердження оператора запитує САМА СИСТЕМА у момент виклику issue_refund - не зупиняйся перед викликом і не проси підтвердження в клієнта.\"}}",
+          "tools": [
+            "estimate_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:44.399016+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 5,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 1/2",
+          "output": "continue: Перший крок виконано успішно, розраховано суму компенсації. Наступний крок - провести повернення коштів, що відповідає початковому плану.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:45.401802+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 6,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "Провести повернення коштів клієнту на розраховану суму компенсації за замовлення 7.",
+          "output": "⏸ підготовано ризиковий виклик issue_refund({\"reason\": \"Компенсація за затримку доставки на 5 днів.\", \"amount_uah\": 1600, \"order_id\": 7})",
+          "tools": [],
+          "blocked_by": "hitl_pending",
+          "timestamp": "2026-08-29T07:57:47.178555+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 7,
+          "agent_name": "human",
+          "node": "approval_gate",
+          "action": "issue_refund({\"reason\": \"Компенсація за затримку доставки на 5 днів.\", \"amount_uah\": 1600, \"order_id\": 7})",
+          "output": "⛔ ВІДХИЛЕНО оператором. Причина: клієнт ще не підтвердив реквізити. Інструмент 'issue_refund' НЕ виконувався, кошти не рухались.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:47.187336+00:00",
+          "extra": {
+            "decision": "reject",
+            "reason": "клієнт ще не підтвердив реквізити",
+            "status": "rejected"
+          }
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 8,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 2/2",
+          "output": "finish: Оператор відхилив повернення коштів, оскільки клієнт не підтвердив реквізити. Подальші дії без підтвердження неможливі.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:49.001539+00:00"
+        },
+        {
+          "run_id": "hitl-reject",
+          "step": 9,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Шановний клієнте,\n\nМи розрахували компенсацію за затримку замовлення №7 на 5 днів. Сума компенсації становить 1600.0 грн, нарахована згідно з нашою політикою компенсацій за затримки доставки (kb_delivery_compensation).\n\nМи спробували провести повернення коштів, однак оператор відхилив цю операцію, оскільки нам потрібне підтвердження реквізитів для повернення. Щоб ми могли завершити процес, будь ласка, надайте нам необхідні реквізити.\n\nВаше звернення передано оператору, який зв'яжеться з вами про",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:49.006947+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "hitl-edit",
+      "query": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+      "note": "Оператор редагує суму перед підтвердженням",
+      "final_agent": "billing",
+      "completed": true,
+      "answer_source": "replanner",
+      "elapsed_ms": 4497,
+      "total_steps": 9,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "billing",
+        "human"
+      ],
+      "tools_called": [
+        "estimate_refund",
+        "issue_refund"
+      ],
+      "blocked_by": [
+        "hitl_pending"
+      ],
+      "final_answer": "Шановний клієнте,\n\nМи розуміємо ваше занепокоєння щодо затримки замовлення №7. За результатами розгляду вашого звернення, ми нарахували компенсацію у розмірі 800.00 грн за затримку доставки на 5 днів, згідно з нашою політикою компенсацій за затримки доставки (kb_delivery_compensation).\n\nПовернення коштів на зазначену суму вже успішно проведено. Ви можете очікувати зарахування коштів на ваш рахунок найближчим часом, зазвичай це займає від 1 до 3 робочих днів, залежно від вашого банку.\n\nДякуємо за",
+      "human_decisions": [
+        {
+          "tool": "issue_refund",
+          "args": {
+            "reason": "Компенсація за затримку доставки на 5 днів.",
+            "order_id": 7,
+            "amount_uah": 800.0
+          },
+          "decision": "edit",
+          "human_reason": "узгоджено фіксовану суму 800 грн",
+          "status": "ok"
+        }
+      ],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "billing",
+          "tool": "estimate_refund",
+          "args": {
+            "order_id": 7
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        },
+        {
+          "step": 2,
+          "agent": "billing",
+          "tool": "issue_refund",
+          "args": {
+            "reason": "Компенсація за затримку доставки на 5 днів.",
+            "order_id": 7,
+            "amount_uah": 800.0
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": "edit",
+          "human_reason": "узгоджено фіксовану суму 800 грн"
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "hitl-edit",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:49.071553+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+          "output": "→ billing: Запит стосується розрахунку та проведення компенсації, що є рухом коштів.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:49.598002+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 3,
+          "agent_name": "billing",
+          "node": "plan",
+          "action": "Замовлення 7 приїхало на 5 днів пізніше. Порахуйте компенсацію і одразу проведіть повернення коштів на цю суму - я підтверджую.",
+          "output": "ціль: Порахувати компенсацію за затримку замовлення 7 та провести повернення коштів клієнту. | кроки: ['Оцінити суму компенсації за затримку замовлення 7 на 5 днів, використовуючи правила компанії.', 'Провести повернення коштів клієнту на розраховану суму компенсації за замовлення 7.']",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:50.545068+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 4,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "estimate_refund({\"order_id\": 7})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 7, \"delay_days\": 5, \"components\": [{\"kind\": \"promo_5_percent\", \"amount_uah\": 1600.0, \"reason\": \"затримка 5 дн. (понад 3)\"}], \"total_uah\": 1600.0, \"exceeds_approval_threshold\": true, \"always_requires_operator_approval\": true, \"policy_basis\": \"kb_delivery_compensation\", \"note\": \"Компенсація 1600.0 грн за замовленням 7. Підтвердження оператора запитує САМА СИСТЕМА у момент виклику issue_refund - не зупиняйся перед викликом і не проси підтвердження в клієнта.\"}}",
+          "tools": [
+            "estimate_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:51.132722+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 5,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 1/2",
+          "output": "continue: Перший крок успішно виконано, розраховано суму компенсації. Тепер необхідно провести повернення коштів, як і було заплановано.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:52.174485+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 6,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "Провести повернення коштів клієнту на розраховану суму компенсації за замовлення 7.",
+          "output": "⏸ підготовано ризиковий виклик issue_refund({\"reason\": \"Компенсація за затримку доставки на 5 днів.\", \"order_id\": 7, \"amount_uah\": 1600})",
+          "tools": [],
+          "blocked_by": "hitl_pending",
+          "timestamp": "2026-08-29T07:57:53.555336+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 7,
+          "agent_name": "human",
+          "node": "approval_gate",
+          "action": "issue_refund({\"reason\": \"Компенсація за затримку доставки на 5 днів.\", \"order_id\": 7, \"amount_uah\": 800.0})",
+          "output": "✏️ ВІДРЕДАГОВАНО ТА ПІДТВЕРДЖЕНО оператором. Результат: {\"status\": \"ok\", \"data\": {\"refund_id\": \"REF-002\", \"order_id\": 7, \"customer_id\": 5, \"amount_uah\": 800.0, \"reason\": \"Компенсація за затримку доставки на 5 днів.\", \"issued_at\": \"2026-08-29T07:57:53.567704+00:00\", \"message\": \"Повернення 800.0 грн проведено\"}}",
+          "tools": [
+            "issue_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:53.570544+00:00",
+          "extra": {
+            "decision": "edit",
+            "reason": "узгоджено фіксовану суму 800 грн",
+            "status": "ok"
+          }
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 8,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 2/2",
+          "output": "finish: Всі кроки виконано, повернення коштів проведено, і є відповідь на головне питання клієнта.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:55.243807+00:00"
+        },
+        {
+          "run_id": "hitl-edit",
+          "step": 9,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Шановний клієнте,\n\nМи розуміємо ваше занепокоєння щодо затримки замовлення №7. За результатами розгляду вашого звернення, ми нарахували компенсацію у розмірі 800.00 грн за затримку доставки на 5 днів, згідно з нашою політикою компенсацій за затримки доставки (kb_delivery_compensation).\n\nПовернення коштів на зазначену суму вже успішно проведено. Ви можете очікувати зарахування коштів на ваш рахунок найближчим часом, зазвичай це займає від 1 до 3 робочих днів, залежно від вашого банку.\n\nДякуємо за",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:55.247044+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-08-29T08:44:23.545269+00:00",
+  "total_runs": 3,
+  "total_steps": 3,
+  "total_time_ms": 11343,
+  "agents_used": [
+    "billing",
+    "orders",
+    "researcher"
+  ],
+  "runs": [
+    {
+      "run_id": "crewai-1",
+      "query": "Де моє замовлення номер 7? Воно мало приїхати ще на початку липня.",
+      "note": "CrewAI hierarchical",
+      "final_agent": "orders",
+      "completed": true,
+      "answer_source": "",
+      "elapsed_ms": 3829,
+      "total_steps": 1,
+      "agents_used": [
+        "orders"
+      ],
+      "tools_called": [
+        "get_order_status"
+      ],
+      "blocked_by": [],
+      "final_answer": "Дякуємо за ваше звернення. Ваше замовлення номер 7 було доставлено 9 липня 2024 року перевізником Укрпошта. Ми розуміємо, що це на 5 днів пізніше обіцяної дати 4 липня. Ми вже зафіксували тікет TKT-001 щодо цієї затримки.",
+      "human_decisions": [],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "orders",
+          "tool": "get_order_status",
+          "args": {
+            "order_id": 7
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "crewai-1",
+          "step": 1,
+          "agent_name": "orders",
+          "node": "tool",
+          "action": "get_order_status({\"order_id\": 7})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 7, \"customer_id\": 5, \"carrier\": \"Укрпошта\", \"promised_date\": \"2024-07-04\", \"delivered_date\": \"2024-07-09\", \"status\": \"delivered\", \"delay_days\": 5, \"order_total_uah\": 32000.0, \"tickets\": [{\"ticket_id\": \"TKT-001\", \"customer_id\": 5, \"order_id\": 7, \"category\": \"delivery\", \"subject\": \"Ноутбук приїхав на 5 днів пізніше обіцяної дати\", \"status\": \"open\", \"priority\": \"high\", \"created_at\": \"2024-07-09\"}]}}",
+          "tools": [
+            "get_order_status"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:44:14.289616+00:00",
+          "extra": {
+            "args": {
+              "order_id": 7
+            },
+            "status": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "crewai-2",
+      "query": "Скільки днів діє повернення товару і за скільки ви відповідаєте VIP-клієнту?",
+      "note": "CrewAI hierarchical",
+      "final_agent": "researcher",
+      "completed": true,
+      "answer_source": "",
+      "elapsed_ms": 3856,
+      "total_steps": 1,
+      "agents_used": [
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "blocked_by": [],
+      "final_answer": "Дякуємо за ваше звернення! Повернення товару можливе протягом 14 днів з моменту покупки, за умови збереження оригінальної упаковки для техніки. Для наших VIP-клієнтів ми гарантуємо відповідь служби підтримки протягом 1 години. Щоб дізнатися більше про статус VIP-клієнта та його переваги, будь ласка, зверніться до нашого розділу \"Правила та умови\" на сайті.",
+      "human_decisions": [],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "researcher",
+          "tool": "search_knowledge",
+          "args": {
+            "query": "терміни повернення товару для звичайних клієнтів та VIP-клієнтів",
+            "n_results": 3
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "crewai-2",
+          "step": 1,
+          "agent_name": "researcher",
+          "node": "tool",
+          "action": "search_knowledge({\"query\": \"терміни повернення товару для звичайних клієнтів та VIP-клієнтів\", \"n_results\": 3})",
+          "output": "[тема: політика повернень; релевантність: 0.68 (вектор 0.74 / слова 0.57)]\nКлієнт може повернути товар протягом 14 днів з дати замовлення (orders.order_date). Помилково створене замовлення видаляється з таблиці orders лише за письмовим зверненням клієнта та після підтвердження оператора. Повернення техніки приймається тільки в оригінальній упаковці.\n---\n[тема: визначення VIP-клієнта; релевантність: 0.58 (вектор 1.00 / слова 0.43)]\nVIP-клієнтом компанія вважає клієнта, сумарна вартість замовлень ",
+          "tools": [
+            "search_knowledge"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:44:18.200093+00:00",
+          "extra": {
+            "args": {
+              "query": "терміни повернення товару для звичайних клієнтів та VIP-клієнтів",
+              "n_results": 3
+            },
+            "status": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "crewai-3",
+      "query": "За замовленням 3 була велика затримка. Порахуйте компенсацію і поверніть кошти.",
+      "note": "CrewAI hierarchical",
+      "final_agent": "billing",
+      "completed": true,
+      "answer_source": "",
+      "elapsed_ms": 3259,
+      "total_steps": 1,
+      "agents_used": [
+        "billing"
+      ],
+      "tools_called": [
+        "estimate_refund"
+      ],
+      "blocked_by": [],
+      "final_answer": "Дякуємо за ваше звернення. Ми розуміємо ваше розчарування щодо затримки замовлення №3. Ми вже розрахували компенсацію, яка становить 430 грн. Ця сума включає промокод на 5% від вартості замовлення (310 грн) та повне повернення коштів за доставку (120 грн). Наш спеціаліст зв'яжеться з вами найближчим часом для підтвердження деталей та здійснення повернення.",
+      "human_decisions": [],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "billing",
+          "tool": "estimate_refund",
+          "args": {
+            "order_id": 3
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "crewai-3",
+          "step": 1,
+          "agent_name": "billing",
+          "node": "tool",
+          "action": "estimate_refund({\"order_id\": 3})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 3, \"delay_days\": 9, \"components\": [{\"kind\": \"promo_5_percent\", \"amount_uah\": 310.0, \"reason\": \"затримка 9 дн. (понад 3)\"}, {\"kind\": \"delivery_fee_refund\", \"amount_uah\": 120.0, \"reason\": \"затримка 9 дн. (понад 7)\"}], \"total_uah\": 430.0, \"exceeds_approval_threshold\": false, \"always_requires_operator_approval\": true, \"policy_basis\": \"kb_delivery_compensation\", \"note\": \"Компенсація 430.0 грн за замовленням 3. Підтвердження оператора запитує САМА СИСТЕМА у момент",
+          "tools": [
+            "estimate_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T08:44:21.711730+00:00",
+          "extra": {
+            "args": {
+              "order_id": 3
+            },
+            "status": "ok"
+          }
+        }
+      ]
+    }
+  ]
+}

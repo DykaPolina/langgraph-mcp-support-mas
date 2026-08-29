@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Секрети
+.env
+
+# Локальна векторна база ChromaDB (~2 MB бінарних індексів) - повністю
+# відтворюється командою `python knowledge.py`, тому не комітимо.
+# Сама embedding-модель лежить не тут, а у ~/.cache/chroma (~80 MB).
+chroma_db/
+
+# Службові файли SQLite поруч із чекпоінтером: у здачу має йти лише
+# консолідований agent_state.db.
+agent_state.db-wal
+agent_state.db-shm
+
+# УВАГА: сам agent_state.db НЕ ігнорується - це артефакт здачі
+# (SQLite-файл зі збереженим станом checkpointer'а).
+
+# Кеш лінтера ruff (створюється локально)
+.ruff_cache/
+
+# Кеш pytest (створюється локально)
+.pytest_cache/

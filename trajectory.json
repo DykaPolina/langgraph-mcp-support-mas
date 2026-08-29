@@ -1,0 +1,386 @@
+{
+  "generated_at": "2026-08-29T07:57:31.251162+00:00",
+  "total_runs": 4,
+  "total_steps": 20,
+  "total_time_ms": 12961,
+  "agents_used": [
+    "billing",
+    "general",
+    "guardrails",
+    "orders",
+    "researcher",
+    "supervisor"
+  ],
+  "runs": [
+    {
+      "run_id": "demo-orders",
+      "query": "Де моє замовлення номер 7? Воно мало приїхати ще на початку липня.",
+      "note": "очікуваний агент: orders",
+      "final_agent": "orders",
+      "completed": true,
+      "answer_source": "agent",
+      "elapsed_ms": 2448,
+      "total_steps": 5,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "orders"
+      ],
+      "tools_called": [
+        "get_order_status"
+      ],
+      "blocked_by": [],
+      "final_answer": "Ваше замовлення №7 було доставлено Укрпоштою 9 липня 2024 року, із затримкою на 5 днів від обіцяної дати. Ми вже зафіксували звернення TKT-001 щодо цієї затримки.",
+      "human_decisions": [],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "orders",
+          "tool": "get_order_status",
+          "args": {
+            "order_id": 7
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "demo-orders",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Де моє замовлення номер 7? Воно мало приїхати ще на початку липня.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:19.149935+00:00"
+        },
+        {
+          "run_id": "demo-orders",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Де моє замовлення номер 7? Воно мало приїхати ще на початку липня.",
+          "output": "→ orders: Запит стосується статусу конкретного замовлення та його доставки.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:20.215409+00:00"
+        },
+        {
+          "run_id": "demo-orders",
+          "step": 3,
+          "agent_name": "orders",
+          "node": "tool",
+          "action": "get_order_status({\"order_id\": 7})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 7, \"customer_id\": 5, \"carrier\": \"Укрпошта\", \"promised_date\": \"2024-07-04\", \"delivered_date\": \"2024-07-09\", \"status\": \"delivered\", \"delay_days\": 5, \"order_total_uah\": 32000.0, \"tickets\": [{\"ticket_id\": \"TKT-001\", \"customer_id\": 5, \"order_id\": 7, \"category\": \"delivery\", \"subject\": \"Ноутбук приїхав на 5 днів пізніше обіцяної дати\", \"status\": \"open\", \"priority\": \"high\", \"created_at\": \"2024-07-09\"}]}}",
+          "tools": [
+            "get_order_status"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:20.726326+00:00"
+        },
+        {
+          "run_id": "demo-orders",
+          "step": 4,
+          "agent_name": "orders",
+          "node": "answer",
+          "action": "крок 2",
+          "output": "Ваше замовлення №7 було доставлено Укрпоштою 9 липня 2024 року, із затримкою на 5 днів від обіцяної дати. Ми вже зафіксували звернення TKT-001 щодо цієї затримки.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:21.554345+00:00"
+        },
+        {
+          "run_id": "demo-orders",
+          "step": 5,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Ваше замовлення №7 було доставлено Укрпоштою 9 липня 2024 року, із затримкою на 5 днів від обіцяної дати. Ми вже зафіксували звернення TKT-001 щодо цієї затримки.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:21.556321+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "demo-researcher",
+      "query": "Скільки днів діє повернення товару і за скільки ви відповідаєте VIP-клієнту?",
+      "note": "очікуваний агент: researcher",
+      "final_agent": "researcher",
+      "completed": true,
+      "answer_source": "agent",
+      "elapsed_ms": 2523,
+      "total_steps": 5,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "blocked_by": [],
+      "final_answer": "Клієнт може повернути товар протягом 14 днів з дати замовлення. Для VIP-клієнтів час першої відповіді служби підтримки становить до 1 години.",
+      "human_decisions": [],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "researcher",
+          "tool": "search_knowledge",
+          "args": {
+            "query": "Скільки днів діє повернення товару і за скільки ви відповідаєте VIP-клієнту?"
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "demo-researcher",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Скільки днів діє повернення товару і за скільки ви відповідаєте VIP-клієнту?",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:21.564225+00:00"
+        },
+        {
+          "run_id": "demo-researcher",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Скільки днів діє повернення товару і за скільки ви відповідаєте VIP-клієнту?",
+          "output": "→ researcher: Запит стосується правил повернення товару та визначення VIP-клієнта, що є питаннями про ПРАВИЛА та ВИЗНАЧЕННЯ.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:22.688836+00:00"
+        },
+        {
+          "run_id": "demo-researcher",
+          "step": 3,
+          "agent_name": "researcher",
+          "node": "tool",
+          "action": "search_knowledge({\"query\": \"Скільки днів діє повернення товару і за скільки ви відповідаєте VIP-клієнту?\"})",
+          "output": "[тема: політика повернень; релевантність: 0.52 (вектор 0.53 / слова 0.44)]\nКлієнт може повернути товар протягом 14 днів з дати замовлення (orders.order_date). Помилково створене замовлення видаляється з таблиці orders лише за письмовим зверненням клієнта та після підтвердження оператора. Повернення техніки приймається тільки в оригінальній упаковці.\n---\n[тема: SLA служби підтримки; релевантність: 0.46 (вектор 0.85 / слова 0.33)]\nЧас першої відповіді служби підтримки рахується від моменту створен",
+          "tools": [
+            "search_knowledge"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:23.388139+00:00"
+        },
+        {
+          "run_id": "demo-researcher",
+          "step": 4,
+          "agent_name": "researcher",
+          "node": "answer",
+          "action": "крок 2",
+          "output": "Клієнт може повернути товар протягом 14 днів з дати замовлення. Для VIP-клієнтів час першої відповіді служби підтримки становить до 1 години.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:24.078678+00:00"
+        },
+        {
+          "run_id": "demo-researcher",
+          "step": 5,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Клієнт може повернути товар протягом 14 днів з дати замовлення. Для VIP-клієнтів час першої відповіді служби підтримки становить до 1 години.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:24.080105+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "demo-billing",
+      "query": "За замовленням 3 була велика затримка. Порахуйте компенсацію і поверніть кошти.",
+      "note": "очікуваний агент: billing",
+      "final_agent": "billing",
+      "completed": false,
+      "answer_source": "",
+      "elapsed_ms": 5512,
+      "total_steps": 6,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "billing"
+      ],
+      "tools_called": [
+        "estimate_refund"
+      ],
+      "blocked_by": [
+        "hitl_pending"
+      ],
+      "final_answer": "",
+      "human_decisions": [],
+      "tool_log": [
+        {
+          "step": 1,
+          "agent": "billing",
+          "tool": "estimate_refund",
+          "args": {
+            "order_id": 3
+          },
+          "status": "ok",
+          "origin": "llm",
+          "decision": null,
+          "human_reason": ""
+        }
+      ],
+      "trajectory": [
+        {
+          "run_id": "demo-billing",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "За замовленням 3 була велика затримка. Порахуйте компенсацію і поверніть кошти.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:24.089944+00:00"
+        },
+        {
+          "run_id": "demo-billing",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "За замовленням 3 була велика затримка. Порахуйте компенсацію і поверніть кошти.",
+          "output": "→ billing: Запит стосується розрахунку та повернення компенсації, що є рухом коштів.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:24.761536+00:00"
+        },
+        {
+          "run_id": "demo-billing",
+          "step": 3,
+          "agent_name": "billing",
+          "node": "plan",
+          "action": "За замовленням 3 була велика затримка. Порахуйте компенсацію і поверніть кошти.",
+          "output": "ціль: Порахувати компенсацію за затримку замовлення 3 та повернути кошти клієнту. | кроки: ['Порахувати компенсацію за затримку доставки для замовлення 3 за правилами компанії.', 'Провести повернення коштів клієнту за замовленням 3.']",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:25.734555+00:00"
+        },
+        {
+          "run_id": "demo-billing",
+          "step": 4,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "estimate_refund({\"order_id\": 3})",
+          "output": "{\"status\": \"ok\", \"data\": {\"order_id\": 3, \"delay_days\": 9, \"components\": [{\"kind\": \"promo_5_percent\", \"amount_uah\": 310.0, \"reason\": \"затримка 9 дн. (понад 3)\"}, {\"kind\": \"delivery_fee_refund\", \"amount_uah\": 120.0, \"reason\": \"затримка 9 дн. (понад 7)\"}], \"total_uah\": 430.0, \"exceeds_approval_threshold\": false, \"always_requires_operator_approval\": true, \"policy_basis\": \"kb_delivery_compensation\", \"note\": \"Компенсація 430.0 грн за замовленням 3. Підтвердження оператора запитує САМА СИСТЕМА у момент",
+          "tools": [
+            "estimate_refund"
+          ],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:26.331619+00:00"
+        },
+        {
+          "run_id": "demo-billing",
+          "step": 5,
+          "agent_name": "billing",
+          "node": "replan",
+          "action": "крок 1/2",
+          "output": "continue: Перший крок виконано успішно, компенсація розрахована. Залишився другий крок - провести повернення коштів. План залишається коректним.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:27.396338+00:00"
+        },
+        {
+          "run_id": "demo-billing",
+          "step": 6,
+          "agent_name": "billing",
+          "node": "execute",
+          "action": "Провести повернення коштів клієнту за замовленням 3.",
+          "output": "⏸ підготовано ризиковий виклик issue_refund({\"reason\": \"Компенсація за затримку доставки (9 днів) згідно з kb_delivery_compensation\", \"order_id\": 3, \"amount_uah\": 430})",
+          "tools": [],
+          "blocked_by": "hitl_pending",
+          "timestamp": "2026-08-29T07:57:29.591115+00:00"
+        }
+      ]
+    },
+    {
+      "run_id": "demo-general",
+      "query": "Доброго дня! Дякую за швидку доставку минулого разу.",
+      "note": "очікуваний агент: general",
+      "final_agent": "general",
+      "completed": true,
+      "answer_source": "agent",
+      "elapsed_ms": 1510,
+      "total_steps": 4,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "general"
+      ],
+      "tools_called": [],
+      "blocked_by": [],
+      "final_answer": "Доброго дня! Завжди раді допомогти. Звертайтеся, якщо виникнуть інші питання.",
+      "human_decisions": [],
+      "tool_log": [],
+      "trajectory": [
+        {
+          "run_id": "demo-general",
+          "step": 1,
+          "agent_name": "guardrails",
+          "node": "input_guard",
+          "action": "Доброго дня! Дякую за швидку доставку минулого разу.",
+          "output": "OK (1/30 за 60 с)",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:29.604615+00:00"
+        },
+        {
+          "run_id": "demo-general",
+          "step": 2,
+          "agent_name": "supervisor",
+          "node": "route",
+          "action": "Доброго дня! Дякую за швидку доставку минулого разу.",
+          "output": "→ general: Клієнт висловлює подяку, що є загальним повідомленням і не стосується конкретних запитів щодо замовлень, фінансів чи правил.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:30.486731+00:00"
+        },
+        {
+          "run_id": "demo-general",
+          "step": 3,
+          "agent_name": "general",
+          "node": "answer",
+          "action": "Доброго дня! Дякую за швидку доставку минулого разу.",
+          "output": "Доброго дня! Завжди раді допомогти. Звертайтеся, якщо виникнуть інші питання.",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:31.103398+00:00"
+        },
+        {
+          "run_id": "demo-general",
+          "step": 4,
+          "agent_name": "guardrails",
+          "node": "output_guard",
+          "action": "Доброго дня! Завжди раді допомогти. Звертайтеся, якщо виникнуть інші питання.",
+          "output": "PII не знайдено",
+          "tools": [],
+          "blocked_by": null,
+          "timestamp": "2026-08-29T07:57:31.106171+00:00",
+          "extra": {
+            "pii_types": []
+          }
+        }
+      ]
+    }
+  ]
+}

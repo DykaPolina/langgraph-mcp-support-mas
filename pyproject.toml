@@ -1,0 +1,28 @@
+[project]
+name = "hw5-mas-ecommerce"
+version = "0.1.0"
+description = "ДЗ3: production-ready MAS підтримки інтернет-магазину. LangGraph supervisor + 4 агенти, кастомний MCP-сервер, guardrails, HITL, evals, red-teaming, CrewAI"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "langgraph>=1.1",
+    "langchain>=1.0",
+    "langchain-core",
+    "langchain-openai>=1.0",
+    "langgraph-checkpoint-sqlite",
+    "langchain-mcp-adapters>=0.2",
+    "mcp>=1.20",
+    "chromadb",
+    "pydantic>=2.10",
+    "python-dotenv",
+    "langsmith>=0.4",
+    "crewai>=1.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+# Увесь детермінований шар роботи: тести MCP-сервера + самоперевірки
+# guardrails / HITL / логера / якості RAG (test_selftests.py).
+testpaths = ["test_mcp_server.py", "test_selftests.py"]
+addopts = "-v"
+asyncio_mode = "auto"
